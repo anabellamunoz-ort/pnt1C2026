@@ -52,7 +52,11 @@ public class UsuarioService {
         return repository.save(usuario);
     }
 
-
+    /**
+     *
+     * @param email
+     * @return
+     */
     public boolean borrarUsuario(String email) {
         Optional<Usuario> usuario = repository.findByEmail(email);
 
