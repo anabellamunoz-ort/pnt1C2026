@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+
+    ```
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .home-container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            width: 350px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .user-info {
+            margin: 15px 0;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            border-radius: 6px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #5a67d8;
+        }
+    </style>
+    ```
+
+</head>
+<body>
+
+<div class="home-container">
+
+
+    <h1>Bienvenido 🎉</h1>
+
+    <p class="user-info" th:if="${email}"
+       th:text="'Usuario: ' + ${email}">
+    </p>
+
+    <p>Has iniciado sesión correctamente.</p>
+
+    <a href="/login" class="btn">Cerrar sesión</a>
+
+
+</div>
+
+</body>
+</html>

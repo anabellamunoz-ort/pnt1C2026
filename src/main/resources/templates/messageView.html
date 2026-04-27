@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Página Web</title>
+</head>
+
+<body>
+
+<!-- Encabezado -->
+
+<header>
+    <h1>Mi Blog Personal</h1>
+    <nav>
+        <a href="#">Inicio</a> |
+        <a href="#">Sobre mí</a> |
+        <a href="#">Contacto</a>
+    </nav>
+</header>
+
+<hr>
+
+<!-- Sección principal -->
+
+<main>
+
+    ```
+    <section>
+        <h2>Sobre mí</h2>
+        <p>Hola, soy Anabella y estoy aprendiendo desarrollo web.</p>
+
+        <img src="https://via.placeholder.com/150" alt="Imagen de perfil">
+
+        <p>Mis intereses:</p>
+        <ul>
+            <li>Programación</li>
+            <li>Lectura</li>
+            <li>Viajes</li>
+        </ul>
+    </section>
+
+    <!-- FORMULARIO -->
+    <section>
+        <h2>Crear Usuario</h2>
+
+        <form id="formCrear">
+            <label>Nombre:</label><br>
+            <input id="nombre" type="text" required><br><br>
+
+            <label>Email:</label><br>
+            <input id="email" type="email" required><br><br>
+
+            <label>Clave:</label><br>
+            <input id="clave" type="password" required><br><br>
+
+            <button type="submit">Crear usuario</button>
+        </form>
+    </section>
+    ```
+
+</main>
+
+<hr>
+
+<!-- Tabla -->
+
+<section>
+    <h2>Horarios</h2>
+    <table border="1">
+        <tr>
+            <th>Día</th>
+            <th>Actividad</th>
+        </tr>
+        <tr>
+            <td>Lunes</td>
+            <td>Estudiar HTML</td>
+        </tr>
+        <tr>
+            <td>Martes</td>
+            <td>Practicar CSS</td>
+        </tr>
+    </table>
+</section>
+
+<hr>
+
+<!-- Pie de página -->
+
+<footer>
+    <p>© 2026 - Mi sitio web</p>
+</footer>
+
+<!-- 🔥 SCRIPT CON EL LLAMADO AL BACKEND -->
+
+<script>
+    document.getElementById("formCrear").onsubmit = function(e) {
+
+        e.preventDefault();
+
+        const data = {
+            nombre: document.getElementById("nombre").value,
+            email: document.getElementById("email").value,
+            clave: document.getElementById("clave").value
+        };
+
+
+        fetch("/crear", {
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Error en la request");
+            }
+            return response.json();
+        })
+        .then(usuario => {
+            console.log("Usuario creado:", usuario);
+            alert("Usuario creado con ID: " + usuario.id);
+        })
+        .catch(error => {
+            console.error("Error:", error);
+            alert("Error al crear usuario");
+        });
+    };
+</script>
+
+</body>
+</html>
